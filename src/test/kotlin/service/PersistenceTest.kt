@@ -13,6 +13,7 @@ import java.io.FileNotFoundException
 
 class PersistenceTest {
 
+    // NOTE: Great practice! Using @TempDir prevents physical disk clutter and avoids test interference.
     @TempDir
     lateinit var dir: File
 
@@ -72,12 +73,14 @@ class PersistenceTest {
         val three = Movie(0, "Three", 1.0, 1.0)
         loaded.addMovie(three)
 
+        // Verifies that loading recalculates lastId correctly so IDs do not reset to 0
         assertEquals(2, three.id)
     }
 
     @Test
     fun `loading a file that does not exist throws a clear error`() {
         val service = MovieService(XMLSerializer(File(dir, "missing.xml")))
+        // Verifies graceful failure and exception handling when expected files are absent
         assertThrows(FileNotFoundException::class.java) { service.load() }
     }
 }

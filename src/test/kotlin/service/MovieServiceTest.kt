@@ -25,9 +25,11 @@ class MovieServiceTest {
         hit2 = Movie(0, "Neon Nights", 40.0, 130.0)
         flop1 = Movie(0, "The Last Harbor", 60.0, 45.0)
         flop2 = Movie(0, "Paper Kings", 100.0, 120.0)
-        // For use in tests - not added to populated list in setUp
         extra = Movie(0, "The Quiet Road", 15.0, 70.0)
 
+        // ISSUE: Using real XML files on disk causes I/O overhead and potential test pollution.
+        // ISSUE: Notice that emptyMovieService uses "movies.xml" and populatedMovieService
+        // uses "empty-movies.xml", which is counterintuitive and confusing.
         emptyMovieService = MovieService(XMLSerializer(File("movies.xml")))
         populatedMovieService = MovieService(XMLSerializer(File("empty-movies.xml")))
 
@@ -61,6 +63,7 @@ class MovieServiceTest {
 
         @Test
         fun `add movie assigns incrementing ids`() {
+            // ISSUE: Hardcoded sequential IDs tightly couple tests to the exact insertion order.
             assertEquals(0, hit1.id)
             assertEquals(1, hit2.id)
             assertEquals(2, flop1.id)
