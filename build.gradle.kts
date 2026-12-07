@@ -1,11 +1,7 @@
 plugins {
     kotlin("jvm") version "2.3.21"
-    // Plugin for Dokka - KDoc generating tool
-    id("org.jetbrains.dokka") version "2.2.0"
-    jacoco
-    // Plugin for Ktlint
-    id("org.jlleitschuh.gradle.ktlint") version "14.0.1"
     application
+    jacoco
 }
 
 group = "ie.setu"
@@ -25,8 +21,6 @@ dependencies {
     implementation("tools.jackson.core:jackson-databind:3.1.4")
     implementation("tools.jackson.module:jackson-module-kotlin:3.1.4")
     implementation("tools.jackson.dataformat:jackson-dataformat-xml:3.1.4")
-    // For generating a Dokka Site from KDoc
-    implementation("org.jetbrains.dokka:dokka-gradle-plugin:2.2.0")
 }
 
 kotlin {
@@ -37,36 +31,45 @@ application {
     mainClass.set("MainKt")
 }
 
+// Lets "./gradlew run" read from the keyboard (the app is menu driven)
+tasks.run.configure {
+    standardInput = System.`in`
+}
+
 jacoco {
     toolVersion = "0.8.14"
 }
 
-ktlint {
-    version.set("1.8.0")
-}
-
 tasks.test {
     useJUnitPlatform()
-    // report is always generated after tests run
+    testLogging {
+        events("passed", "skipped", "failed")
+    }
     finalizedBy(tasks.jacocoTestReport)
 }
 
 tasks.jacocoTestReport {
     dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
 }
 
-tasks.jar {
-    manifest {
-        attributes["Main-Class"] = "MainKt"
+// Extra task beyond the labs: fail the build if coverage of the testable code drops too low.
+// Main.kt, the console input helpers and the sample data are excluded because they need a keyboard.
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.test)
+    violationRules {
+        rule {
+            excludes = listOf("MainKt", "utils.UserInputKt", "utils.ValidateInputKt", "data.*")
+            limit {
+                minimum = "0.70".toBigDecimal()
+            }
+        }
     }
-    // for building a fat jar - include all dependencies
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    from(sourceSets.main.get().output)
-    dependsOn(configurations.runtimeClasspath)
-    from({
-        configurations.runtimeClasspath
-            .get()
-            .filter { it.name.endsWith("jar") }
-            .map { zipTree(it) }
-    })
+}
+
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification)
 }
