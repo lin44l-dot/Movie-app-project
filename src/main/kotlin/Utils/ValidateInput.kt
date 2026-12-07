@@ -1,5 +1,11 @@
 package utils
 
+/**
+ * Prompts the user and loops until a non-blank string of text is entered.
+ *
+ * @param prompt The message displayed to the user before reading input.
+ * @return The entered non-blank [String].
+ */
 fun readNonBlankLine(prompt: String): String {
     var input = readNextLine(prompt).trim()
     do {
@@ -12,6 +18,12 @@ fun readNonBlankLine(prompt: String): String {
     } while (true)
 }
 
+/**
+ * Prompts the user and loops until a strictly positive double-precision number (greater than 0) is entered.
+ *
+ * @param prompt The message displayed to the user before reading input.
+ * @return A valid positive [Double].
+ */
 fun readValidPositiveDouble(prompt: String): Double {
     var input = readNextDouble(prompt)
     do {
@@ -24,6 +36,12 @@ fun readValidPositiveDouble(prompt: String): Double {
     } while (true)
 }
 
+/**
+ * Prompts the user and loops until a non-negative double-precision number (greater than or equal to 0) is entered.
+ *
+ * @param prompt The message displayed to the user before reading input.
+ * @return A valid non-negative [Double].
+ */
 fun readValidNonNegativeDouble(prompt: String): Double {
     var input = readNextDouble(prompt)
     do {
