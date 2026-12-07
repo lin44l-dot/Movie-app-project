@@ -52,6 +52,5 @@ object SampleData {
         castService.addToCast(CastMember(ironTide.id, maya.id, 30.0, "Admiral Voss"))       // fair (15%)
         castService.addToCast(CastMember(ironTide.id, daniel.id, 20.0, "Engineer Pike"))    // fair
         castService.addToCast(CastMember(ironTide.id, tom.id, 2.0, "Deckhand"))             // underpaid
-
     }
 }

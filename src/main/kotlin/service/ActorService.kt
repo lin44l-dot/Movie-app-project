@@ -9,13 +9,7 @@ class ActorService(serializerType: Serializer) {
 
     private var actors = ArrayList<Actor>()
     private var lastId = 0
-
-    // Longhand version of getId()
-    private fun getId(): Int {
-        val currentId = lastId
-        lastId = lastId + 1
-        return currentId
-    }
+    private fun getId(): Int = lastId++
 
     fun addActor(actor: Actor) {
         actor.id = getId()

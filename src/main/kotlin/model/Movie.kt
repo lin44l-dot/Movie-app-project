@@ -1,5 +1,7 @@
 package model
 
+import utils.isHit
+
 data class Movie(
     var id: Int = 0,
     var title: String = "",
@@ -8,6 +10,7 @@ data class Movie(
 )
 {
     override fun toString(): String {
-        return "$id: $title | Budget: $budget | Box office: $boxOffice"
+        val verdict = if (isHit(budget, boxOffice)) "HIT" else "FLOP"
+        return "$id: $title | Box office: $boxOffice | $verdict"
     }
 }
